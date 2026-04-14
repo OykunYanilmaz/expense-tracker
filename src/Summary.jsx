@@ -1,16 +1,23 @@
-function Summary({ transactions }) {
-  const totalIncome = transactions
-    .filter(t => t.type === "income")
-    .reduce((sum, t) => sum + t.amount, 0);
+import { useMemo } from 'react';
 
-  const totalExpenses = transactions
-    .filter(t => t.type === "expense")
-    .reduce((sum, t) => sum + t.amount, 0);
+const fmt = (n) =>
+  n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function Summary({ transactions }) {
+  const { totalIncome, totalExpenses } = useMemo(() =>
+    transactions.reduce(
+      (acc, t) => {
+        if (t.type === 'income') acc.totalIncome += t.amount;
+        else acc.totalExpenses += t.amount;
+        return acc;
+      },
+      { totalIncome: 0, totalExpenses: 0 }
+    ),
+    [transactions]
+  );
 
   const balance = totalIncome - totalExpenses;
-  const balanceClass = balance > 0 ? "balance-positive" : balance < 0 ? "balance-negative" : "balance-amount";
-
-  const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const balanceClass = balance > 0 ? 'balance-positive' : balance < 0 ? 'balance-negative' : 'balance-amount';
 
   return (
     <div className="summary">

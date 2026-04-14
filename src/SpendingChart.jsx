@@ -1,14 +1,6 @@
+import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ResponsiveContainer } from 'recharts';
-
-const COLORS = {
-  food:          '#fb923c',
-  housing:       '#60a5fa',
-  utilities:     '#c084fc',
-  transport:     '#fbbf24',
-  entertainment: '#f472b6',
-  salary:        '#4ade80',
-  other:         '#94a3b8',
-};
+import { CATEGORY_COLORS } from './constants';
 
 const tooltipStyle = {
   background: '#1c2030',
@@ -20,20 +12,21 @@ const tooltipStyle = {
 };
 
 function SpendingChart({ transactions }) {
-  const expensesByCategory = transactions
-    .filter(t => t.type === 'expense')
-    .reduce((acc, t) => {
-      acc[t.category] = (acc[t.category] || 0) + t.amount;
-      return acc;
-    }, {});
-
-  const data = Object.entries(expensesByCategory).map(([name, value]) => ({ name, value }));
+  const data = useMemo(() => {
+    const byCategory = transactions
+      .filter(t => t.type === 'expense')
+      .reduce((acc, t) => {
+        acc[t.category] = (acc[t.category] || 0) + t.amount;
+        return acc;
+      }, {});
+    return Object.entries(byCategory).map(([name, value]) => ({ name, value }));
+  }, [transactions]);
 
   if (data.length === 0) {
     return (
       <div className="chart-container">
         <h2>Spending by Category</h2>
-        <p style={{ color: '#8a8fa8', fontSize: '0.875rem' }}>No expense data to display.</p>
+        <p className="chart-empty">No expense data to display.</p>
       </div>
     );
   }
@@ -64,7 +57,7 @@ function SpendingChart({ transactions }) {
           />
           <Bar dataKey="value" radius={[4, 4, 0, 0]}>
             {data.map((entry) => (
-              <Cell key={entry.name} fill={COLORS[entry.name] || COLORS.other} />
+              <Cell key={entry.name} fill={CATEGORY_COLORS[entry.name] || CATEGORY_COLORS.other} />
             ))}
           </Bar>
         </BarChart>

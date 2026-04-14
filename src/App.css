@@ -238,6 +238,11 @@ form button:active { transform: scale(0.97); }
   margin-bottom: 24px;
 }
 
+.chart-empty {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
 /* ============================================================
    Transactions list
    ============================================================ */
