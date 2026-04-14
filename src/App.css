@@ -8,6 +8,13 @@ h1 {
   margin-bottom: 4px;
 }
 
+.chart-container {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
 .subtitle {
   margin-bottom: 20px;
   color: #666;
