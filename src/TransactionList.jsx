@@ -2,6 +2,16 @@ import { useState } from 'react'
 
 const categories = ["food", "housing", "utilities", "transport", "entertainment", "salary", "other"];
 
+const CATEGORY_COLORS = {
+  food:          '#fb923c',
+  housing:       '#60a5fa',
+  utilities:     '#c084fc',
+  transport:     '#fbbf24',
+  entertainment: '#f472b6',
+  salary:        '#4ade80',
+  other:         '#94a3b8',
+};
+
 function TransactionList({ transactions, onDelete }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
@@ -46,9 +56,17 @@ function TransactionList({ transactions, onDelete }) {
             <tr key={t.id}>
               <td>{t.date}</td>
               <td>{t.description}</td>
-              <td>{t.category}</td>
+              <td>
+                <span className="category-badge">
+                  <span
+                    className="category-dot"
+                    style={{ background: CATEGORY_COLORS[t.category] || CATEGORY_COLORS.other }}
+                  />
+                  {t.category}
+                </span>
+              </td>
               <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
-                {t.type === "income" ? "+" : "-"}${t.amount}
+                {t.type === "income" ? "+" : "−"}${t.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </td>
               <td>
                 <button className="delete-btn" onClick={() => {
